@@ -24,14 +24,13 @@
 - 支持中英双语切换
 - 支持导航锚点联动、section 高亮、轻量 reveal 动效
 - 提供联系表单、简历下载、作品集外链入口
-- 内置 `/resume` 在线简历页与 `/api/contact` 表单接口示例
+- 内置 `/resume` 在线简历页
 
 ## 目录结构
 
 ```text
 src/
   app/
-    api/contact/route.ts     # 联系表单示例接口
     resume/page.tsx          # 在线简历页
     globals.css              # 主题 token / 字体 token / 全局样式
     layout.tsx
@@ -47,6 +46,7 @@ src/
 public/
   files/
     yuhang-resume-summary.txt
+  _headers                   # Cloudflare Pages 静态响应头
 ```
 
 ## 本地运行
@@ -65,12 +65,13 @@ npm run dev -- --port 3005
 
 然后打开 [http://localhost:3005](http://localhost:3005)。
 
-### 3. 生产构建
+### 3. 静态导出构建
 
 ```bash
 npm run build
-npm run start
 ```
+
+构建完成后，静态产物会输出到 `out/`。
 
 ## 在当前 Codex 桌面环境中的 Node 说明
 
@@ -94,14 +95,30 @@ export PATH="/tmp/node-v22.15.1-darwin-arm64/bin:$PATH"
 - `site.ts` 负责中英双语文案、项目信息、导航与按钮数据
 - `globals.css` 负责主题 token、字体 token 与关键全局样式
 
-## 部署到 Vercel
+## 部署到 Cloudflare Pages
 
-这个项目已经是标准 Next.js 结构，可直接部署到 Vercel：
+这个项目已经整理为适合 Cloudflare Pages 静态部署的形态：
 
-1. 将仓库推到 GitHub
-2. 在 Vercel 中导入仓库
-3. 保持默认 Next.js 构建配置即可
-4. 如需接入真实联系表单，可将 `/api/contact` 替换为第三方表单服务、邮件服务或自有后端接口
+- `next.config.ts` 已启用 `output: "export"`
+- `trailingSlash: true`，导出目录为 `out/`
+- `images.unoptimized: true`，避免依赖 Next.js 图片服务
+- `public/_headers` 会在 Pages 上为静态资源附加缓存与基础安全头
+- `.node-version` 与 `.nvmrc` 都固定为 Node `22.22.2`
+
+在 Cloudflare Pages 中导入仓库时，推荐使用以下设置：
+
+1. Framework preset: `Next.js (Static HTML Export)`
+2. Production branch: `main`
+3. Build command: `npx next build`
+4. Build output directory: `out`
+
+如果你更习惯用项目脚本，也可以把 Build command 填成：
+
+```bash
+npm run build:cf
+```
+
+这个站点当前是纯静态导出，不依赖 Pages Functions、SSR 或额外环境变量，适合直接走 Git 集成部署。
 
 ## 后续建议补充素材
 
