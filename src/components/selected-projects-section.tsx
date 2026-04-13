@@ -14,6 +14,7 @@ import {
 import { useEffect, useState } from "react";
 
 import type { Locale, SiteCopy } from "@/data/site";
+import { listenToMediaQuery } from "@/lib/media-query";
 
 import { ArchitectureBlock } from "./architecture-block";
 import { OKRBlock } from "./okr-block";
@@ -57,14 +58,7 @@ export function SelectedProjectsSection({
     const syncCompactViewport = () => setIsCompactViewport(mediaQuery.matches);
 
     syncCompactViewport();
-    if ("addEventListener" in mediaQuery) {
-      mediaQuery.addEventListener("change", syncCompactViewport);
-      return () =>
-        mediaQuery.removeEventListener("change", syncCompactViewport);
-    }
-
-    mediaQuery.addListener(syncCompactViewport);
-    return () => mediaQuery.removeListener(syncCompactViewport);
+    return listenToMediaQuery(mediaQuery, syncCompactViewport);
   }, []);
 
   function scrollToAnchor(id: string) {

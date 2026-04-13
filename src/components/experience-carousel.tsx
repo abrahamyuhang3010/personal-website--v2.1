@@ -9,6 +9,7 @@ import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 
 import type { ExperienceItemData } from "@/data/site";
+import { listenToMediaQuery } from "@/lib/media-query";
 
 import { PhotoSwipeGallery } from "./photo-swipe-gallery";
 
@@ -35,13 +36,7 @@ export function ExperienceCarousel({
     const syncMobile = () => setIsMobile(mediaQuery.matches);
 
     syncMobile();
-    if ("addEventListener" in mediaQuery) {
-      mediaQuery.addEventListener("change", syncMobile);
-      return () => mediaQuery.removeEventListener("change", syncMobile);
-    }
-
-    mediaQuery.addListener(syncMobile);
-    return () => mediaQuery.removeListener(syncMobile);
+    return listenToMediaQuery(mediaQuery, syncMobile);
   }, []);
 
   const autoplayPlugin = useMemo(
