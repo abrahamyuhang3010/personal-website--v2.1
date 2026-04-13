@@ -128,7 +128,11 @@ export function AboutOpacityCarousel({
   useEffect(() => {
     if (!emblaApi) return;
 
-    if (isMobile || prefersReducedMotion) {
+    if (
+      isMobile ||
+      prefersReducedMotion ||
+      emblaApi.scrollSnapList().length <= 1
+    ) {
       autoplayPlugin.stop();
       return;
     }
@@ -139,7 +143,12 @@ export function AboutOpacityCarousel({
   const activeImage = images[selectedIndex];
 
   const resetAutoplay = () => {
-    if (!isMobile && !prefersReducedMotion) {
+    if (
+      emblaApi &&
+      emblaApi.scrollSnapList().length > 1 &&
+      !isMobile &&
+      !prefersReducedMotion
+    ) {
       autoplayPlugin.reset();
     }
   };

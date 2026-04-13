@@ -96,7 +96,11 @@ export function ExperienceCarousel({
   useEffect(() => {
     if (!emblaApi) return;
 
-    if (isMobile || prefersReducedMotion || images.length <= 1) {
+    if (
+      isMobile ||
+      prefersReducedMotion ||
+      emblaApi.scrollSnapList().length <= 1
+    ) {
       autoplayPlugin.stop();
       return;
     }
@@ -110,7 +114,12 @@ export function ExperienceCarousel({
       : "flex-[0_0_58%] sm:flex-[0_0_38%] xl:flex-[0_0_29%]";
 
   const resetAutoplay = () => {
-    if (images.length > 1 && !isMobile && !prefersReducedMotion) {
+    if (
+      emblaApi &&
+      emblaApi.scrollSnapList().length > 1 &&
+      !isMobile &&
+      !prefersReducedMotion
+    ) {
       autoplayPlugin.reset();
     }
   };
