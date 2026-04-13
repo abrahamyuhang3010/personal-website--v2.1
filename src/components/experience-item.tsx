@@ -11,8 +11,8 @@ type ExperienceItemProps = {
 export function ExperienceItem({ item }: ExperienceItemProps) {
   return (
     <article className="ui-card">
-      <div className="grid gap-6 xl:grid-cols-[0.75fr_1.25fr]">
-        <div className="flex flex-col gap-4">
+      <div className="grid gap-5 sm:gap-6 xl:grid-cols-[0.75fr_1.25fr]">
+        <div className="flex min-w-0 flex-col gap-4">
           <div className="space-y-2">
             <p className="meta-label meta-label-accent">
               {item.period}
@@ -34,7 +34,7 @@ export function ExperienceItem({ item }: ExperienceItemProps) {
           </div>
         </div>
 
-        <div className="flex flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-5">
           <div className="flex flex-col gap-3">
             <p className="meta-label">
               <FolderOpen size={14} />

@@ -114,7 +114,7 @@ export function ContactForm({
         />
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 hidden md:block">
         <Field
           id="company"
           label={copy.form.company}
@@ -122,6 +122,20 @@ export function ContactForm({
           onChange={(value) => setForm((prev) => ({ ...prev, company: value }))}
         />
       </div>
+
+      <details className="ui-panel-muted mt-4 md:hidden">
+        <summary className="meta-label cursor-pointer list-none">
+          {copy.form.company}
+        </summary>
+        <div className="mt-3">
+          <Field
+            id="company-mobile"
+            label={copy.form.company}
+            value={form.company}
+            onChange={(value) => setForm((prev) => ({ ...prev, company: value }))}
+          />
+        </div>
+      </details>
 
       <div className="mt-4">
         <label htmlFor="message" className="form-label">
@@ -159,7 +173,7 @@ export function ContactForm({
 
       <button
         type="submit"
-        className="ui-button ui-button-primary mt-6"
+        className="ui-button ui-button-primary mt-6 w-full sm:w-auto"
       >
         <Send size={16} />
         {copy.form.submit}

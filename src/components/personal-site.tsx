@@ -133,11 +133,16 @@ export function PersonalSite() {
     const target = document.getElementById(id);
     if (!target) return;
 
-    target.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-      block: "start",
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const topOffset = window.innerWidth >= 1024 ? 32 : 92;
+    const targetTop =
+      target.getBoundingClientRect().top + window.scrollY - topOffset;
+
+    window.scrollTo({
+      top: Math.max(targetTop, 0),
+      behavior: prefersReducedMotion ? "auto" : "smooth",
     });
   }
 
@@ -153,7 +158,7 @@ export function PersonalSite() {
         onNavigate={handleNavigate}
       />
 
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 pb-28 pt-6 md:px-8 lg:grid-cols-[minmax(300px,360px)_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:pt-0 xl:gap-20">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 pb-28 pt-6 md:px-8 lg:grid-cols-[minmax(300px,360px)_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:pt-0 xl:gap-20">
         <LeftRail
           copy={copy}
           activeSection={activeSection}
@@ -164,7 +169,7 @@ export function PersonalSite() {
           onNavigate={handleNavigate}
         />
 
-        <main className="flex flex-col gap-[4.5rem] pb-10 lg:gap-28 lg:pt-14">
+        <main className="flex min-w-0 w-full flex-col gap-14 pb-10 sm:gap-[4.5rem] lg:gap-28 lg:pt-14">
           <section className="section-shell min-h-[72vh] pt-4">
             <Reveal className="grid gap-8 xl:grid-cols-[1.08fr_0.92fr]">
               <div className="flex flex-col gap-7">

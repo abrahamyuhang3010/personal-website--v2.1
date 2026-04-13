@@ -3,9 +3,10 @@
 import Autoplay from "embla-carousel-autoplay";
 import ClassNames from "embla-carousel-class-names";
 import useEmblaCarousel from "embla-carousel-react";
+import { useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import type { ExperienceItemData } from "@/data/site";
 
@@ -26,24 +27,45 @@ export function ExperienceCarousel({
   label,
   images,
 }: ExperienceCarouselProps) {
-  const autoplayRef = useRef(
-    Autoplay({
-      delay: 4400,
-      playOnInit: images.length > 1,
-      stopOnMouseEnter: true,
-      stopOnFocusIn: true,
-      stopOnInteraction: false,
-      rootNode: (emblaRoot) => emblaRoot.parentElement,
-    })
+  const prefersReducedMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const syncMobile = () => setIsMobile(mediaQuery.matches);
+
+    syncMobile();
+    if ("addEventListener" in mediaQuery) {
+      mediaQuery.addEventListener("change", syncMobile);
+      return () => mediaQuery.removeEventListener("change", syncMobile);
+    }
+
+    mediaQuery.addListener(syncMobile);
+    return () => mediaQuery.removeListener(syncMobile);
+  }, []);
+
+  const autoplayPlugin = useMemo(
+    () =>
+      Autoplay({
+        delay: 4400,
+        playOnInit: images.length > 1 && !isMobile && !prefersReducedMotion,
+        stopOnMouseEnter: true,
+        stopOnFocusIn: true,
+        stopOnInteraction: false,
+        rootNode: (emblaRoot) => emblaRoot.parentElement,
+      }),
+    [images.length, isMobile, prefersReducedMotion]
   );
 
-  const classNamesRef = useRef(
-    ClassNames({
-      snapped: "is-snapped",
-      inView: "is-in-view",
-      draggable: "is-draggable",
-      dragging: "is-dragging",
-    })
+  const classNamesPlugin = useMemo(
+    () =>
+      ClassNames({
+        snapped: "is-snapped",
+        inView: "is-in-view",
+        draggable: "is-draggable",
+        dragging: "is-dragging",
+      }),
+    []
   );
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
@@ -54,7 +76,7 @@ export function ExperienceCarousel({
       containScroll: images.length > 2 ? false : "trimSnaps",
       skipSnaps: false,
     },
-    [classNamesRef.current, autoplayRef.current]
+    [classNamesPlugin, autoplayPlugin]
   );
 
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -76,14 +98,25 @@ export function ExperienceCarousel({
     };
   }, [emblaApi]);
 
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    if (isMobile || prefersReducedMotion || images.length <= 1) {
+      autoplayPlugin.stop();
+      return;
+    }
+
+    autoplayPlugin.play();
+  }, [autoplayPlugin, emblaApi, images.length, isMobile, prefersReducedMotion]);
+
   const slideBasisClass =
     images.length <= 2
-      ? "flex-[0_0_78%] sm:flex-[0_0_52%] xl:flex-[0_0_43%]"
-      : "flex-[0_0_74%] sm:flex-[0_0_38%] xl:flex-[0_0_29%]";
+      ? "flex-[0_0_62%] sm:flex-[0_0_52%] xl:flex-[0_0_43%]"
+      : "flex-[0_0_58%] sm:flex-[0_0_38%] xl:flex-[0_0_29%]";
 
   const resetAutoplay = () => {
-    if (images.length > 1) {
-      autoplayRef.current.reset();
+    if (images.length > 1 && !isMobile && !prefersReducedMotion) {
+      autoplayPlugin.reset();
     }
   };
 
@@ -108,14 +141,14 @@ export function ExperienceCarousel({
           <span className="meta-label">
             {label}
           </span>
-          <span className="meta-label">
+          <span className="hidden sm:inline-flex meta-label">
             {String(selectedIndex + 1).padStart(2, "0")} /{" "}
             {String(images.length).padStart(2, "0")}
           </span>
         </div>
 
         {images.length > 1 ? (
-          <div className="flex items-center gap-1">
+          <div className="hidden items-center gap-1 sm:flex">
             <button
               type="button"
               onClick={handlePrev}
@@ -154,7 +187,7 @@ export function ExperienceCarousel({
                     isNear ? "is-near" : ""
                   }`}
                 >
-                <div className="experience-embla__media relative aspect-[1.22/1] overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-surface-elevated)]">
+                <div className="experience-embla__media relative aspect-[1.52/1] overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-surface-elevated)] sm:aspect-[1.22/1]">
                   <Image
                     src={image.src}
                     alt={image.alt}
@@ -162,8 +195,8 @@ export function ExperienceCarousel({
                     loading="lazy"
                     sizes={
                       images.length <= 2
-                        ? "(max-width: 639px) 78vw, (max-width: 1279px) 52vw, 20vw"
-                        : "(max-width: 639px) 74vw, (max-width: 1279px) 38vw, 15vw"
+                        ? "(max-width: 639px) 62vw, (max-width: 1279px) 52vw, 20vw"
+                        : "(max-width: 639px) 58vw, (max-width: 1279px) 38vw, 15vw"
                     }
                     className="experience-embla__image object-cover"
                   />
@@ -176,9 +209,13 @@ export function ExperienceCarousel({
         </div>
       </div>
 
-      <div className="mt-3 flex items-start justify-between gap-4">
-        <p className="max-w-[32ch] text-pretty text-[length:var(--text-caption)] leading-6 text-[var(--color-text-soft)]">
+      <div className="mt-3 flex items-start justify-between gap-3 sm:gap-4">
+        <p className="hidden max-w-[32ch] text-pretty text-[length:var(--text-caption)] leading-6 text-[var(--color-text-soft)] sm:block">
           {activeImage.caption}
+        </p>
+        <p className="meta-label sm:hidden">
+          {String(selectedIndex + 1).padStart(2, "0")} /{" "}
+          {String(images.length).padStart(2, "0")}
         </p>
 
         {images.length > 1 ? (

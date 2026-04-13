@@ -13,8 +13,8 @@ export function FloatingActionBar({
   onNavigate,
 }: FloatingActionBarProps) {
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-5 z-30 flex justify-center px-5 lg:hidden">
-      <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-2 shadow-[var(--shadow-soft)]">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-30 hidden justify-center px-5 sm:flex lg:hidden">
+      <div className="pointer-events-auto inline-flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border border-[color-mix(in_oklab,var(--color-border)_84%,transparent)] bg-[color-mix(in_oklab,var(--color-surface)_92%,transparent)] px-2 py-2 shadow-[var(--shadow-soft)] backdrop-blur scrollbar-none sm:gap-2">
         <ActionButton
           icon={<Flag size={16} />}
           label={copy.floatingActions.project}
@@ -51,7 +51,7 @@ function ActionButton({
     <button
       type="button"
       onClick={onClick}
-      className="ui-button ui-button-ghost ui-button-compact"
+      className="ui-button ui-button-ghost ui-button-compact shrink-0"
     >
       {icon}
       {label}

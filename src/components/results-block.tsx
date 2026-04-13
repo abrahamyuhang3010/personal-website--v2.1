@@ -8,8 +8,8 @@ type ResultsBlockProps = {
 
 export function ResultsBlock({ copy }: ResultsBlockProps) {
   return (
-    <div className="grid gap-6">
-      <div className="ui-card-quiet">
+    <div className="grid min-w-0 gap-6">
+      <div className="ui-card-quiet min-w-0">
         <div className="flex items-center gap-3">
           <TrendingUp size={18} className="text-[var(--color-accent)]" />
           <h3 className="font-heading-cjk text-xl font-semibold">{copy.label}</h3>
@@ -34,11 +34,11 @@ export function ResultsBlock({ copy }: ResultsBlockProps) {
         </div>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid min-w-0 gap-4 xl:grid-cols-2">
         {copy.items.map((item) => (
           <div
             key={item.action}
-            className="ui-card"
+            className="ui-card min-w-0"
           >
             <div className="flex items-center gap-3">
               <BarChart3 size={18} className="text-[var(--color-accent)]" />

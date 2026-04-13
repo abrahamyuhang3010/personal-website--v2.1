@@ -37,21 +37,38 @@ export function AwardsList({ copy }: AwardsListProps) {
           ))}
         </div>
         {copy.secondary.length > 0 ? (
-          <div className="ui-card-quiet">
-            <p className="meta-label meta-label-accent">
-              {copy.secondaryLabel}
-            </p>
-            <div className="mt-4 grid gap-3">
-              {copy.secondary.map((item) => (
-                <p
-                  key={item}
-                  className="body-copy"
-                >
-                  {item}
-                </p>
-              ))}
+          <>
+            <div className="hidden ui-card-quiet md:block">
+              <p className="meta-label meta-label-accent">
+                {copy.secondaryLabel}
+              </p>
+              <div className="mt-4 grid gap-3">
+                {copy.secondary.map((item) => (
+                  <p
+                    key={item}
+                    className="body-copy"
+                  >
+                    {item}
+                  </p>
+                ))}
+              </div>
             </div>
-          </div>
+            <details className="ui-card-quiet md:hidden">
+              <summary className="meta-label meta-label-accent cursor-pointer list-none">
+                {copy.secondaryLabel}
+              </summary>
+              <div className="mt-4 grid gap-3">
+                {copy.secondary.map((item) => (
+                  <p
+                    key={item}
+                    className="body-copy"
+                  >
+                    {item}
+                  </p>
+                ))}
+              </div>
+            </details>
+          </>
         ) : null}
       </div>
     </section>

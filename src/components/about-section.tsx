@@ -22,11 +22,15 @@ export function AboutSection({ copy }: AboutSectionProps) {
               {copy.description}
             </p>
           </div>
-
-          <AboutOpacityCarousel images={copy.media} />
         </div>
 
-        <AboutCapabilityCards items={copy.blocks} />
+        <div className="order-2 xl:order-none xl:row-span-2">
+          <AboutCapabilityCards items={copy.blocks} />
+        </div>
+
+        <div className="order-3 xl:order-none xl:col-start-1">
+          <AboutOpacityCarousel images={copy.media} />
+        </div>
       </Reveal>
     </section>
   );

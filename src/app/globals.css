@@ -83,10 +83,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.75rem;
 }
 
 body {
   min-height: 100vh;
+  overflow-x: clip;
   background:
     radial-gradient(circle at top right, color-mix(in oklab, var(--color-accent) 8%, transparent), transparent 30%),
     linear-gradient(180deg, color-mix(in oklab, var(--color-bg) 88%, var(--color-surface)) 0%, var(--color-bg) 65%);
@@ -110,6 +112,14 @@ select {
 
 a {
   text-decoration: none;
+}
+
+summary {
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
 }
 
 ::selection {
@@ -182,7 +192,7 @@ select:focus-visible {
 }
 
 .section-shell {
-  scroll-margin-top: 7rem;
+  scroll-margin-top: 6rem;
 }
 
 .eyebrow {
@@ -207,6 +217,8 @@ select:focus-visible {
 .pill {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
+  flex-wrap: wrap;
   gap: 0.5rem;
   border-radius: 999px;
   border: 1px solid color-mix(in oklab, var(--color-border) 75%, var(--color-accent) 25%);
@@ -216,6 +228,7 @@ select:focus-visible {
   font-size: 0.78rem;
   font-weight: 520;
   line-height: 1;
+  overflow-wrap: anywhere;
   color: var(--color-text-secondary);
 }
 
@@ -284,6 +297,7 @@ select:focus-visible {
 .ui-button {
   display: inline-flex;
   min-height: var(--control-min);
+  max-width: 100%;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
@@ -485,6 +499,16 @@ select:focus-visible {
   }
 }
 
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 2rem;
+  }
+
+  .section-shell {
+    scroll-margin-top: 7rem;
+  }
+}
+
 .grid-noise {
   position: relative;
 }
@@ -655,6 +679,22 @@ select:focus-visible {
 }
 
 @media (max-width: 639px) {
+  .pill {
+    max-width: 100%;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.74rem;
+    line-height: 1.22;
+  }
+
+  .ui-button {
+    padding: 0.7rem 0.95rem;
+    white-space: normal;
+  }
+
+  .section-title {
+    line-height: 1.08;
+  }
+
   .pswp__custom-caption {
     max-width: calc(100% - 1.5rem);
     bottom: 0.9rem;

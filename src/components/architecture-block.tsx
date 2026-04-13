@@ -8,8 +8,8 @@ type ArchitectureBlockProps = {
 
 export function ArchitectureBlock({ copy }: ArchitectureBlockProps) {
   return (
-    <div className="grid gap-6 xl:grid-cols-[1.1fr_1fr]">
-      <div className="ui-card-quiet">
+    <div className="grid min-w-0 gap-6 xl:grid-cols-[1.1fr_1fr]">
+      <div className="ui-card-quiet min-w-0">
         <div className="flex items-center gap-3">
           <Network size={18} className="text-[var(--color-accent)]" />
           <h3 className="font-heading-cjk text-xl font-semibold">{copy.flowTitle}</h3>
@@ -39,7 +39,7 @@ export function ArchitectureBlock({ copy }: ArchitectureBlockProps) {
         </div>
       </div>
 
-      <div className="ui-card">
+      <div className="ui-card min-w-0">
         <div className="flex items-center gap-3">
           <Layers3 size={18} className="text-[var(--color-accent)]" />
           <h3 className="font-heading-cjk text-xl font-semibold">{copy.label}</h3>

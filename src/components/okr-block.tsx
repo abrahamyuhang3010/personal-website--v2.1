@@ -8,7 +8,7 @@ type OKRBlockProps = {
 
 export function OKRBlock({ copy }: OKRBlockProps) {
   return (
-    <div className="ui-card-quiet">
+    <div className="ui-card-quiet min-w-0">
       <div className="flex items-center gap-3">
         <Target size={18} className="text-[var(--color-accent)]" />
         <h3 className="font-heading-cjk text-xl font-semibold">{copy.label}</h3>
@@ -18,11 +18,11 @@ export function OKRBlock({ copy }: OKRBlockProps) {
           {copy.summary}
         </p>
       ) : null}
-      <div className="mt-6 grid gap-4 xl:grid-cols-3">
+      <div className="mt-6 grid min-w-0 gap-4 xl:grid-cols-3">
         {copy.items.map((item) => (
           <div
             key={item.code}
-            className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-5 py-5"
+            className="min-w-0 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-5 py-5"
           >
             <div className="flex items-center gap-3">
               <span className="meta-label meta-label-accent">

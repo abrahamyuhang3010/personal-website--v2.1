@@ -11,7 +11,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import type { Locale, SiteCopy } from "@/data/site";
 
@@ -47,19 +47,46 @@ export function SelectedProjectsSection({
   locale,
 }: SelectedProjectsSectionProps) {
   const prefersReducedMotion = useReducedMotion();
+  const [isCompactViewport, setIsCompactViewport] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const scrollBehavior = prefersReducedMotion ? "auto" : "smooth";
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const syncCompactViewport = () => setIsCompactViewport(mediaQuery.matches);
+
+    syncCompactViewport();
+    if ("addEventListener" in mediaQuery) {
+      mediaQuery.addEventListener("change", syncCompactViewport);
+      return () =>
+        mediaQuery.removeEventListener("change", syncCompactViewport);
+    }
+
+    mediaQuery.addListener(syncCompactViewport);
+    return () => mediaQuery.removeListener(syncCompactViewport);
+  }, []);
+
+  function scrollToAnchor(id: string) {
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    const topOffset = window.innerWidth >= 1024 ? 32 : 92;
+    const targetTop =
+      target.getBoundingClientRect().top + window.scrollY - topOffset;
+
+    window.scrollTo({
+      top: Math.max(targetTop, 0),
+      behavior: scrollBehavior,
+    });
+  }
 
   function handleCollapse(id: string) {
     setExpandedId(null);
 
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
-        document.getElementById(id)?.scrollIntoView({
-          behavior: scrollBehavior,
-          block: "start",
-        });
+        scrollToAnchor(id);
       });
     });
   }
@@ -83,15 +110,15 @@ export function SelectedProjectsSection({
               <motion.article
                 key={item.anchorId}
                 id={item.anchorId}
-                layout={!prefersReducedMotion}
-                className={`section-shell overflow-hidden rounded-[var(--radius-2xl)] px-5 py-6 md:px-6 md:py-7 ${
+                layout={!prefersReducedMotion && !isCompactViewport}
+                className={`section-shell min-w-0 rounded-[var(--radius-2xl)] px-5 py-6 md:px-6 md:py-7 ${
                   isFeatured
                     ? "accent-panel border border-[var(--color-border-strong)]"
                     : "ui-card"
                 }`}
               >
-                <div className="grid gap-6 xl:grid-cols-[0.92fr_1.08fr]">
-                  <div className="flex flex-col gap-5">
+                <div className="grid gap-5 sm:gap-6 xl:grid-cols-[0.92fr_1.08fr]">
+                  <div className="flex min-w-0 flex-col gap-5">
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="pill">{item.label}</span>
@@ -123,7 +150,7 @@ export function SelectedProjectsSection({
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-5">
+                  <div className="flex min-w-0 flex-col gap-5">
                     <div className="grid gap-4 lg:grid-cols-2">
                       <ListBlock
                         title={locale === "zh" ? "关键动作" : "Key actions"}
@@ -150,7 +177,7 @@ export function SelectedProjectsSection({
                             type="button"
                             onClick={() => setExpandedId(item.anchorId)}
                             aria-expanded={isExpanded}
-                            className="ui-button ui-button-secondary ui-button-compact"
+                            className="ui-button ui-button-secondary ui-button-compact w-full sm:w-auto"
                           >
                             <ChevronDown size={16} />
                             {("ctaLabel" in item && item.ctaLabel) ||
@@ -178,7 +205,7 @@ export function SelectedProjectsSection({
                           : { opacity: 0, height: 0 }
                       }
                       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
+                      className="min-w-0 overflow-hidden"
                     >
                       <div className="mt-8 border-t border-[var(--color-border)] pt-8">
                         <FlagshipProjectDetail
@@ -214,9 +241,9 @@ function FlagshipProjectDetail({
   const labels = detailLabels[locale];
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="grid gap-7 xl:grid-cols-[1.04fr_0.96fr]">
-        <div className="space-y-4">
+    <div className="flex min-w-0 flex-col gap-6">
+      <div className="grid gap-6 sm:gap-7 xl:grid-cols-[1.04fr_0.96fr]">
+        <div className="min-w-0 space-y-4">
           <span className="eyebrow">{copy.overview.label}</span>
           <p className="max-w-[38ch] text-pretty font-heading-cjk text-[clamp(1.08rem,1.35vw,1.28rem)] font-medium leading-[1.85] text-[var(--color-text-secondary)]">
             {copy.overview.oneLiner}
@@ -230,7 +257,7 @@ function FlagshipProjectDetail({
           </div>
         </div>
 
-        <div className="grid gap-4">
+        <div className="grid min-w-0 gap-4">
           <DetailFact
             icon={Users}
             title={labels.users}
@@ -258,7 +285,7 @@ function FlagshipProjectDetail({
         <button
           type="button"
           onClick={onCollapse}
-          className="ui-button ui-button-secondary ui-button-compact"
+          className="ui-button ui-button-secondary ui-button-compact w-full sm:w-auto"
         >
           <ChevronUp size={16} />
           {collapseLabel}
@@ -278,7 +305,7 @@ function InfoBlock({
   value: string;
 }) {
   return (
-    <div className="ui-panel-muted">
+    <div className="ui-panel-muted min-w-0">
       <div className="meta-label meta-label-accent">
         <Icon size={14} />
         {title}
@@ -298,7 +325,7 @@ function ListBlock({
   items: readonly string[];
 }) {
   return (
-    <div className="ui-panel">
+    <div className="ui-panel min-w-0">
       <div className="meta-label meta-label-accent">
         <Sparkles size={14} />
         {title}
@@ -324,7 +351,7 @@ function DetailFact({
   value: string;
 }) {
   return (
-    <div className="ui-card">
+    <div className="ui-card min-w-0">
       <div className="meta-label meta-label-accent">
         <Icon size={14} />
         {title}

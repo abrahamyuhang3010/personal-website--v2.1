@@ -2,9 +2,10 @@
 
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
+import { useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import type { MediaItemData } from "@/data/site";
 
@@ -21,15 +22,34 @@ function clamp(value: number, min: number, max: number) {
 export function AboutOpacityCarousel({
   images,
 }: AboutOpacityCarouselProps) {
-  const autoplayRef = useRef(
-    Autoplay({
-      delay: 4200,
-      playOnInit: true,
-      stopOnMouseEnter: true,
-      stopOnFocusIn: true,
-      stopOnInteraction: false,
-      rootNode: (emblaRoot) => emblaRoot.parentElement,
-    })
+  const prefersReducedMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const syncMobile = () => setIsMobile(mediaQuery.matches);
+
+    syncMobile();
+    if ("addEventListener" in mediaQuery) {
+      mediaQuery.addEventListener("change", syncMobile);
+      return () => mediaQuery.removeEventListener("change", syncMobile);
+    }
+
+    mediaQuery.addListener(syncMobile);
+    return () => mediaQuery.removeListener(syncMobile);
+  }, []);
+
+  const autoplayPlugin = useMemo(
+    () =>
+      Autoplay({
+        delay: 4200,
+        playOnInit: !isMobile && !prefersReducedMotion,
+        stopOnMouseEnter: true,
+        stopOnFocusIn: true,
+        stopOnInteraction: false,
+        rootNode: (emblaRoot) => emblaRoot.parentElement,
+      }),
+    [isMobile, prefersReducedMotion]
   );
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
@@ -38,7 +58,7 @@ export function AboutOpacityCarousel({
       loop: true,
       dragFree: false,
     },
-    [autoplayRef.current]
+    [autoplayPlugin]
   );
 
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -110,10 +130,23 @@ export function AboutOpacityCarousel({
     };
   }, [emblaApi]);
 
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    if (isMobile || prefersReducedMotion) {
+      autoplayPlugin.stop();
+      return;
+    }
+
+    autoplayPlugin.play();
+  }, [autoplayPlugin, emblaApi, isMobile, prefersReducedMotion]);
+
   const activeImage = images[selectedIndex];
 
   const resetAutoplay = () => {
-    autoplayRef.current.reset();
+    if (!isMobile && !prefersReducedMotion) {
+      autoplayPlugin.reset();
+    }
   };
 
   const handlePrev = () => {
@@ -136,7 +169,7 @@ export function AboutOpacityCarousel({
 
   return (
     <PhotoSwipeGallery className="max-w-[46rem]">
-      <div className="grid gap-4 rounded-[var(--radius-xl)] border border-[color-mix(in_oklab,var(--color-border)_86%,transparent)] bg-[color-mix(in_oklab,var(--color-surface-elevated)_76%,transparent)] px-4 py-4 sm:px-5 sm:py-5">
+      <div className="grid gap-3 rounded-[var(--radius-xl)] border border-[color-mix(in_oklab,var(--color-border)_86%,transparent)] bg-[color-mix(in_oklab,var(--color-surface-elevated)_76%,transparent)] px-4 py-4 sm:gap-4 sm:px-5 sm:py-5">
         <div className="overflow-hidden" ref={emblaRef}>
           <div
             className="media-carousel-track"
@@ -153,10 +186,10 @@ export function AboutOpacityCarousel({
                   rel="noreferrer"
                   data-pswp-width={image.width}
                   data-pswp-height={image.height}
-                  className="media-carousel-slide group relative min-w-0 flex-[0_0_78%] sm:flex-[0_0_67%] lg:flex-[0_0_59%]"
+                  className="media-carousel-slide group relative min-w-0 flex-[0_0_68%] sm:flex-[0_0_67%] lg:flex-[0_0_59%]"
                 >
                   <div
-                    className={`relative aspect-[1.42/1] overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-surface-elevated)] transition duration-300 ease-out ${
+                    className={`relative aspect-[1.62/1] overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-surface-elevated)] transition duration-300 ease-out sm:aspect-[1.42/1] ${
                       isActive ? "-translate-y-0.5" : ""
                     }`}
                   >
@@ -165,7 +198,7 @@ export function AboutOpacityCarousel({
                       alt={image.alt}
                       fill
                       loading="lazy"
-                      sizes="(max-width: 639px) 78vw, (max-width: 1023px) 56vw, 32vw"
+                      sizes="(max-width: 639px) 68vw, (max-width: 1023px) 56vw, 32vw"
                       className={`object-cover transition duration-300 ease-out ${
                         isActive
                           ? "brightness-[0.84] saturate-[0.88] group-hover:brightness-[0.96] group-hover:saturate-[0.98] group-hover:scale-[1.012]"
@@ -181,9 +214,13 @@ export function AboutOpacityCarousel({
           </div>
         </div>
 
-        <div className="flex items-end justify-between gap-4">
-          <p className="max-w-[28ch] text-pretty text-[length:var(--text-caption)] leading-6 text-[var(--color-text-soft)]">
+        <div className="flex items-end justify-between gap-3 sm:gap-4">
+          <p className="hidden max-w-[28ch] text-pretty text-[length:var(--text-caption)] leading-6 text-[var(--color-text-soft)] sm:block">
             {activeImage.caption}
+          </p>
+          <p className="meta-label sm:hidden">
+            {String(selectedIndex + 1).padStart(2, "0")} /{" "}
+            {String(images.length).padStart(2, "0")}
           </p>
 
           <div className="flex shrink-0 items-center gap-2.5">
@@ -200,7 +237,7 @@ export function AboutOpacityCarousel({
               ))}
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="hidden items-center gap-1 sm:flex">
               <button
                 type="button"
                 onClick={handlePrev}

@@ -12,7 +12,7 @@ export function ExperienceMediaStrip({
   images,
 }: ExperienceMediaStripProps) {
   return (
-    <div className="border-t border-[color-mix(in_oklab,var(--color-border)_82%,transparent)] pt-5">
+    <div className="border-t border-[color-mix(in_oklab,var(--color-border)_82%,transparent)] pt-4 sm:pt-5">
       <ExperienceCarousel images={images} label={label} />
     </div>
   );

@@ -47,7 +47,7 @@ export function ProductMapBlock({ copy }: ProductMapBlockProps) {
   ) as Record<Ownership, string>;
 
   return (
-    <div className="ui-card-quiet">
+    <div className="ui-card-quiet min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Layers3 size={18} className="text-[var(--color-accent)]" />
@@ -62,11 +62,11 @@ export function ProductMapBlock({ copy }: ProductMapBlockProps) {
         </div>
       </div>
 
-      <div className="mt-6 grid gap-5 xl:grid-cols-2">
+      <div className="mt-6 grid min-w-0 gap-5 xl:grid-cols-2">
         {copy.groups.map((group) => (
           <section
             key={group.title}
-            className="ui-panel-muted"
+            className="ui-panel-muted min-w-0"
           >
             <h4 className="font-heading-cjk text-lg font-medium">{group.title}</h4>
             <div className="mt-4 grid gap-2.5">
