@@ -14,7 +14,7 @@ export function SkillGroup({ group, index }: SkillGroupProps) {
   const Icon = icons[index] ?? Target;
 
   return (
-    <div className="rounded-[1.8rem] border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-5">
+    <div className="ui-panel">
       <div className="flex items-center gap-3">
         <Icon size={18} className="text-[var(--color-accent)]" />
         <h3 className="font-heading-cjk text-lg font-medium">{group.title}</h3>

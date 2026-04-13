@@ -21,6 +21,7 @@ import {
   type Theme,
 } from "@/data/site";
 
+import { AboutSection } from "./about-section";
 import { AwardsList } from "./awards-list";
 import { BuiltWithCodexBlock } from "./built-with-codex-block";
 import { ContactForm } from "./contact-form";
@@ -83,25 +84,29 @@ export function PersonalSite() {
     let frameId = 0;
 
     const updateActiveSection = () => {
-      const topOffset = window.innerWidth >= 1024 ? 144 : 112;
-      const currentPosition = window.scrollY + topOffset;
-      let nextActive = sections[0].id as SectionId;
-
-      for (const section of sections) {
-        if (section.offsetTop <= currentPosition) {
-          nextActive = section.id as SectionId;
-        } else {
-          break;
-        }
-      }
-
       const atPageBottom =
         window.scrollY + window.innerHeight >=
         document.documentElement.scrollHeight - 8;
 
       if (atPageBottom) {
-        nextActive = sections[sections.length - 1].id as SectionId;
+        setActiveSection((current) => {
+          const nextActive = sections[sections.length - 1].id as SectionId;
+          return current === nextActive ? current : nextActive;
+        });
+        return;
       }
+
+      const anchorY = window.innerWidth >= 1024 ? Math.min(window.innerHeight * 0.28, 220) : 118;
+      const sectionAtAnchor = sections.find((section) => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= anchorY && rect.bottom >= anchorY;
+      });
+
+      const nextActive = sectionAtAnchor
+        ? (sectionAtAnchor.id as SectionId)
+        : ((sections
+            .filter((section) => section.getBoundingClientRect().top <= anchorY)
+            .at(-1)?.id ?? sections[0].id) as SectionId);
 
       setActiveSection((current) =>
         current === nextActive ? current : nextActive
@@ -166,13 +171,13 @@ export function PersonalSite() {
                 <div className="space-y-4">
                   <span className="eyebrow">{copy.hero.badge}</span>
                   <div className="space-y-3">
-                    <p className="font-heading-latin text-sm uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
+                    <p className="font-heading-latin text-sm uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
                       {copy.hero.roleLine}
                     </p>
                     <h1 className="hero-title font-heading-cjk font-semibold">
                       {copy.hero.title}
                     </h1>
-                    <p className="max-w-[18ch] font-heading-cjk text-[length:var(--text-hero)] font-medium leading-[1.45] text-balance">
+                    <p className="max-w-[24ch] text-pretty font-heading-cjk text-[clamp(1.16rem,1.85vw,1.72rem)] font-medium leading-[1.62] tracking-[-0.018em]">
                       {copy.hero.message}
                     </p>
                   </div>
@@ -194,21 +199,21 @@ export function PersonalSite() {
                   <button
                     type="button"
                     onClick={() => handleNavigate("selected-projects")}
-                    className="inline-flex min-h-12 items-center rounded-full bg-[var(--color-accent)] px-5 py-3 font-label text-sm font-medium text-[#10251b]"
+                    className="ui-button ui-button-primary"
                   >
                     {copy.hero.ctas.project}
                   </button>
                   <a
                     href="/files/yuhang-resume.pdf"
                     download
-                    className="inline-flex min-h-12 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-3 text-sm text-[var(--color-text-secondary)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)]"
+                    className="ui-button ui-button-secondary"
                   >
                     {copy.hero.ctas.resume}
                   </a>
                   <button
                     type="button"
                     onClick={() => handleNavigate("contact")}
-                    className="inline-flex min-h-12 items-center rounded-full px-5 py-3 text-sm text-[var(--color-text-secondary)] underline decoration-[var(--color-border-strong)] underline-offset-6 hover:text-[var(--color-text)]"
+                    className="ui-button ui-button-ghost"
                   >
                     {copy.hero.ctas.contact}
                   </button>
@@ -216,20 +221,20 @@ export function PersonalSite() {
               </div>
 
               <div className="grid gap-4">
-                <div className="surface-elevated rounded-[2rem] px-5 py-6 md:px-6">
-                  <p className="font-label text-xs uppercase tracking-[0.18em] text-[var(--color-accent)]">
+                <div className="hero-panel rounded-[var(--radius-xl)] px-5 py-6 md:px-6">
+                  <p className="meta-label meta-label-accent">
                     {copy.hero.audience}
                   </p>
                   <div className="mt-5 grid gap-4 sm:grid-cols-3 xl:grid-cols-1">
                     {copy.hero.quickFacts.map((fact) => (
                       <div
                         key={fact.label}
-                        className="rounded-[1.4rem] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-4"
+                        className="hero-panel-item rounded-[var(--radius-lg)] px-4 py-4"
                       >
-                        <p className="font-label text-xs uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
+                        <p className="meta-label">
                           {fact.label}
                         </p>
-                        <p className="mt-2 text-sm leading-7 text-[var(--color-text-secondary)]">
+                        <p className="body-copy mt-2">
                           {fact.value}
                         </p>
                       </div>
@@ -237,7 +242,7 @@ export function PersonalSite() {
                   </div>
                 </div>
 
-                <div className="surface rounded-[2rem] px-5 py-6 md:px-6">
+                <div className="hero-panel rounded-[var(--radius-xl)] px-5 py-6 md:px-6">
                   <p className="font-heading-cjk text-lg font-medium">
                     {copy.hero.supportTitle}
                   </p>
@@ -245,7 +250,7 @@ export function PersonalSite() {
                     {copy.hero.supportPoints.map((point) => (
                       <div
                         key={point}
-                        className="rounded-[1.4rem] bg-[var(--color-surface-elevated)] px-4 py-4 text-sm leading-7 text-[var(--color-text-secondary)]"
+                        className="hero-panel-item body-copy rounded-[var(--radius-lg)] px-4 py-4"
                       >
                         {point}
                       </div>
@@ -256,31 +261,7 @@ export function PersonalSite() {
             </Reveal>
           </section>
 
-          <section id="about" className="section-shell">
-            <Reveal className="flex flex-col gap-8">
-              <SectionHeading
-                icon={Sparkles}
-                eyebrow={copy.about.eyebrow}
-                title={copy.about.title}
-                description={copy.about.description}
-              />
-              <div className="grid gap-4 xl:grid-cols-3">
-                {copy.about.blocks.map((block) => (
-                  <article
-                    key={block.title}
-                    className="surface-elevated rounded-[1.9rem] px-5 py-5 md:px-6"
-                  >
-                    <h3 className="font-heading-cjk text-[length:var(--text-card-title)] font-medium">
-                      {block.title}
-                    </h3>
-                    <p className="mt-4 text-sm leading-7 text-[var(--color-text-secondary)]">
-                      {block.description}
-                    </p>
-                  </article>
-                ))}
-              </div>
-            </Reveal>
-          </section>
+          <AboutSection copy={copy.about} />
 
           <section id="education" className="section-shell">
             <Reveal className="grid gap-8 xl:grid-cols-[0.82fr_1.18fr]">
@@ -294,18 +275,18 @@ export function PersonalSite() {
                 {copy.education.items.map((item) => (
                   <article
                     key={item.school}
-                    className="relative grid gap-3 rounded-[1.8rem] border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-5 md:grid-cols-[0.55fr_1fr]"
+                    className="relative grid gap-3 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-5 md:grid-cols-[0.55fr_1fr]"
                   >
                     <span className="absolute left-2 top-7 h-3 w-3 -translate-x-1/2 rounded-full bg-[var(--color-accent)]" />
                     <div className="pl-4">
-                      <p className="font-label text-xs uppercase tracking-[0.18em] text-[var(--color-accent)]">
+                      <p className="meta-label meta-label-accent">
                         {item.period}
                       </p>
                       <h3 className="mt-2 font-heading-cjk text-xl font-medium">
                         {item.school}
                       </h3>
                     </div>
-                    <div className="grid gap-1 pl-4 text-sm leading-7 text-[var(--color-text-secondary)]">
+                    <div className="body-copy grid gap-1 pl-4">
                       <p>{item.college}</p>
                       <p>{item.track}</p>
                       <p>{item.degree}</p>
@@ -403,18 +384,18 @@ export function PersonalSite() {
                   title={copy.contact.title}
                   description={copy.contact.description}
                 />
-                <div className="surface rounded-[1.9rem] px-5 py-5 md:px-6">
+                <div className="ui-card-quiet">
                   <div className="grid gap-4">
                     {copy.contact.methods.map((method) => (
                       <a
                         key={method.label}
                         href={method.href}
-                        className="rounded-[1.3rem] bg-[var(--color-surface-elevated)] px-4 py-4"
+                        className="ui-panel-muted"
                       >
-                        <p className="font-label text-xs uppercase tracking-[0.18em] text-[var(--color-accent)]">
+                        <p className="meta-label meta-label-accent">
                           {method.label}
                         </p>
-                        <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
+                        <p className="mt-2 text-[length:var(--text-small)] leading-6 text-[var(--color-text-secondary)]">
                           {method.value}
                         </p>
                       </a>
@@ -424,19 +405,19 @@ export function PersonalSite() {
                     <a
                       href="/files/yuhang-resume.pdf"
                       download
-                      className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[var(--color-border)] px-4 py-3 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text)]"
+                      className="ui-button ui-button-secondary"
                     >
                       <Download size={16} />
                       {copy.hero.ctas.resume}
                     </a>
                   </div>
-                  <p className="mt-5 text-sm leading-7 text-[var(--color-text-soft)]">
+                  <p className="body-copy-soft mt-5">
                     {copy.contact.helper}
                   </p>
                 </div>
               </div>
 
-              <ContactForm copy={copy.contact} />
+              <ContactForm copy={copy.contact} recipientEmail={copy.meta.email} />
             </Reveal>
           </section>
 

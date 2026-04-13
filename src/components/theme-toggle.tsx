@@ -15,9 +15,8 @@ export function ThemeToggle({
 }: ThemeToggleProps) {
   return (
     <div
-      className={`inline-flex rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] ${
-        compact ? "p-0.5" : "p-1"
-      }`}
+      className="segmented-control"
+      data-compact={compact}
       role="group"
       aria-label="Theme switcher"
     >
@@ -31,13 +30,9 @@ export function ThemeToggle({
             key={value}
             type="button"
             onClick={() => onChange(value)}
-            className={`inline-flex items-center rounded-full ${
-              compact ? "min-h-9 gap-1.5 px-2.5 py-1.5 text-xs" : "min-h-11 gap-2 px-3 py-2 text-sm"
-            } ${
-              active
-                ? "bg-[var(--color-accent)] text-[#11251b]"
-                : "text-[var(--color-text-secondary)] hover:text-[var(--color-text)]"
-            }`}
+            className="segmented-button"
+            data-active={active}
+            data-compact={compact}
             aria-pressed={active}
           >
             <Icon size={compact ? 14 : 16} />

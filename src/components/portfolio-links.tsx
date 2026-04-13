@@ -21,7 +21,7 @@ export function PortfolioLinks({
           href={item.href}
           target="_blank"
           rel="noreferrer"
-          className="surface-elevated group rounded-[1.8rem] px-5 py-5 md:px-6"
+          className="ui-card group"
         >
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-3">
@@ -30,7 +30,7 @@ export function PortfolioLinks({
                 <h3 className="font-heading-cjk text-lg font-medium">{item.title}</h3>
               </div>
               {"context" in item && item.context ? (
-                <p className="font-label text-xs uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
+                <p className="meta-label">
                   {item.context}
                 </p>
               ) : null}
@@ -40,14 +40,14 @@ export function PortfolioLinks({
               className="text-[var(--color-text-soft)] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-[-0.125rem] group-hover:text-[var(--color-accent)]"
             />
           </div>
-          <p className="mt-4 text-sm leading-7 text-[var(--color-text-secondary)]">
+          <p className="body-copy mt-4">
             {item.description}
           </p>
           <div className="mt-6 flex items-center justify-between gap-4 border-t border-[var(--color-border)] pt-4">
-            <p className="text-xs uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
+            <p className="meta-label">
               {platform} · PWD {password}
             </p>
-            <span className="font-label text-xs uppercase tracking-[0.18em] text-[var(--color-accent)]">
+            <span className="meta-label meta-label-accent">
               {"actionLabel" in item && item.actionLabel ? item.actionLabel : "Open"}
             </span>
           </div>

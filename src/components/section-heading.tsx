@@ -24,7 +24,7 @@ export function SectionHeading({
           {title}
         </h2>
         {description ? (
-          <p className="max-w-[68ch] text-pretty text-[var(--color-text-secondary)]">
+          <p className="body-copy max-w-[60ch] text-pretty">
             {description}
           </p>
         ) : null}

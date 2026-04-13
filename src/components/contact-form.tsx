@@ -7,6 +7,7 @@ import type { SiteCopy } from "@/data/site";
 
 type ContactFormProps = {
   copy: SiteCopy["contact"];
+  recipientEmail: string;
 };
 
 type FormState = {
@@ -16,6 +17,8 @@ type FormState = {
   message: string;
 };
 
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const initialForm: FormState = {
   name: "",
   email: "",
@@ -23,13 +26,36 @@ const initialForm: FormState = {
   message: "",
 };
 
-export function ContactForm({ copy }: ContactFormProps) {
+function buildMailtoHref(recipientEmail: string, form: FormState) {
+  const subject = `Portfolio inquiry from ${form.name.trim()}`;
+  const body = [
+    `Name: ${form.name.trim()}`,
+    `Email: ${form.email.trim()}`,
+    `Company / Team: ${form.company.trim() || "-"}`,
+    "",
+    form.message.trim(),
+  ].join("\n");
+
+  return `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function ContactForm({
+  copy,
+  recipientEmail,
+}: ContactFormProps) {
   const [form, setForm] = useState<FormState>(initialForm);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [submitting, setSubmitting] = useState(false);
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  const nameInvalid = Boolean(error) && !form.name.trim();
+  const emailInvalid =
+    Boolean(error) &&
+    (!form.email.trim() || !emailPattern.test(form.email));
+  const messageInvalid =
+    Boolean(error) &&
+    (!form.message.trim() || form.message.trim().length < 10);
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
     setSuccess("");
@@ -39,7 +65,7 @@ export function ContactForm({ copy }: ContactFormProps) {
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+    if (!emailPattern.test(form.email)) {
       setError(copy.form.emailInvalid);
       return;
     }
@@ -49,36 +75,32 @@ export function ContactForm({ copy }: ContactFormProps) {
       return;
     }
 
+    if (!recipientEmail.trim()) {
+      setError(copy.form.error);
+      return;
+    }
+
     try {
-      setSubmitting(true);
-
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-
-      if (!response.ok) {
-        throw new Error("submit_failed");
-      }
+      const nextForm = { ...form };
+      const mailtoHref = buildMailtoHref(recipientEmail, nextForm);
 
       setSuccess(copy.form.success);
       setForm(initialForm);
+      window.location.href = mailtoHref;
     } catch {
       setError(copy.form.error);
-    } finally {
-      setSubmitting(false);
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="surface-elevated rounded-[2rem] px-5 py-6 md:px-6">
+    <form onSubmit={handleSubmit} className="ui-card" noValidate>
       <div className="grid gap-4 md:grid-cols-2">
         <Field
           id="name"
           label={copy.form.name}
           value={form.name}
           onChange={(value) => setForm((prev) => ({ ...prev, name: value }))}
+          invalid={nameInvalid}
           required
         />
         <Field
@@ -87,6 +109,7 @@ export function ContactForm({ copy }: ContactFormProps) {
           type="email"
           value={form.email}
           onChange={(value) => setForm((prev) => ({ ...prev, email: value }))}
+          invalid={emailInvalid}
           required
         />
       </div>
@@ -101,7 +124,7 @@ export function ContactForm({ copy }: ContactFormProps) {
       </div>
 
       <div className="mt-4">
-        <label htmlFor="message" className="mb-2 block text-sm text-[var(--color-text-secondary)]">
+        <label htmlFor="message" className="form-label">
           {copy.form.message}
         </label>
         <textarea
@@ -112,24 +135,34 @@ export function ContactForm({ copy }: ContactFormProps) {
           }
           rows={5}
           required
-          className="min-h-36 w-full rounded-[1.2rem] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-soft)]"
+          aria-invalid={messageInvalid || undefined}
+          className="form-control form-control--textarea"
         />
       </div>
 
       {error ? (
-        <p className="mt-4 text-sm text-[var(--color-danger)]">{error}</p>
+        <p
+          role="alert"
+          className="mt-4 text-[length:var(--text-small)] leading-6 text-[var(--color-danger)]"
+        >
+          {error}
+        </p>
       ) : null}
       {success ? (
-        <p className="mt-4 text-sm text-[var(--color-accent)]">{success}</p>
+        <p
+          aria-live="polite"
+          className="mt-4 text-[length:var(--text-small)] leading-6 text-[var(--color-accent)]"
+        >
+          {success}
+        </p>
       ) : null}
 
       <button
         type="submit"
-        disabled={submitting}
-        className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--color-accent)] px-5 py-3 font-label text-sm font-medium text-[#10251b] disabled:cursor-not-allowed disabled:opacity-65"
+        className="ui-button ui-button-primary mt-6"
       >
         <Send size={16} />
-        {submitting ? copy.form.submitting : copy.form.submit}
+        {copy.form.submit}
       </button>
     </form>
   );
@@ -142,6 +175,7 @@ function Field({
   onChange,
   type = "text",
   required = false,
+  invalid = false,
 }: {
   id: string;
   label: string;
@@ -149,10 +183,11 @@ function Field({
   onChange: (value: string) => void;
   type?: string;
   required?: boolean;
+  invalid?: boolean;
 }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block text-sm text-[var(--color-text-secondary)]">
+      <label htmlFor={id} className="form-label">
         {label}
       </label>
       <input
@@ -161,7 +196,8 @@ function Field({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         required={required}
-        className="min-h-12 w-full rounded-[1.2rem] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-soft)]"
+        aria-invalid={invalid || undefined}
+        className="form-control"
       />
     </div>
   );

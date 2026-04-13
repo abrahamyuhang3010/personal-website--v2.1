@@ -71,21 +71,71 @@ const zh = {
     title: "设计训练、AI 产品实践与项目推进能力，是我当前最稳定的能力组合",
     description:
       "我希望加入重视产品结构、用户体验与落地效率的团队，持续深耕 AI 应用与 Agent 产品。",
+    introLabel: "我为什么适合做 AI 产品",
+    introLead:
+      "我不是从单一路径进入产品，而是在设计训练、真实项目与持续推进中，逐渐形成了现在这套更偏 AI 产品的能力组合。",
+    introParagraphs: [
+      "设计背景让我更关注人在场景中的真实感受，也更习惯从信息层级、交互路径和表达方式去理解一个产品是否真正可用。",
+      "进入 AI 产品实践后，我开始更在意能力边界、任务流拆解和组织落地，希望把模型能力转化成团队能理解、能接入、能持续迭代的产品系统。",
+    ],
+    snapshotLabel: "个人快照",
+    snapshotItems: [
+      {
+        label: "当前阶段",
+        value: "研究生在读，持续积累 AI 产品与体验落地经验",
+      },
+      {
+        label: "求职方向",
+        value: "AI 产品经理 / Agent 产品，偏应用层与工作流产品",
+      },
+      {
+        label: "协作方式",
+        value: "喜欢和设计、研发、业务一起快速对齐并推进",
+      },
+    ],
+    focusLabel: "当前最关注的事",
+    focusItems: [
+      "把复杂 AI 能力整理成清晰的任务流、状态流和信息结构，而不是只堆功能。",
+      "在前台体验与后台配置之间找到产品化平衡，让系统既可用也可扩展。",
+      "面对模糊问题时，先定义边界和优先级，再推动方案落地与持续迭代。",
+    ],
+    strengthsLabel: "我更稳定的三项能力",
+    mediaLabel: "现场补充",
     blocks: [
       {
         title: "设计背景",
-        description:
-          "工业设计训练让我天然关注用户体验、信息表达与方案落地，不会只停留在概念层面。",
+        description: "工业设计训练让我更敏感于体验、信息表达与落地细节。",
       },
       {
         title: "AI 产品方向",
-        description:
-          "我希望做的是 AI 应用与 Agent 产品，把模型能力转化为真实业务里可执行、可追踪、可迭代的工作流。",
+        description: "关注 AI 应用与 Agent 产品，把模型能力转成可执行、可追踪的工作流。",
       },
       {
         title: "工作方式",
-        description:
-          "习惯先拆问题、搭框架、明确边界，再推进产品细节与协作节奏，兼顾结构化思考与执行速度。",
+        description: "习惯先拆问题与边界，再推进方案、细节与协作节奏。",
+      },
+    ],
+    media: [
+      {
+        src: "/images/about/about-01.jpg",
+        alt: "于航在江南大学设计学院的个人状态照片",
+        caption: "在设计学院的日常状态",
+        width: 1600,
+        height: 1099,
+      },
+      {
+        src: "/images/about/about-02.jpg",
+        alt: "于航参与校园线下活动的照片",
+        caption: "校园活动中的交流与参与",
+        width: 1600,
+        height: 1099,
+      },
+      {
+        src: "/images/about/about-03.jpg",
+        alt: "于航在线下活动现场的照片",
+        caption: "线下活动中的个人在场",
+        width: 1600,
+        height: 1053,
       },
     ],
   },
@@ -121,6 +171,7 @@ const zh = {
         period: "2025.09 - 2026.04",
         company: "百度（中国）有限公司",
         role: "AI 产品经理",
+        mediaLabel: "现场补充",
         projects: [
           "研判助手｜多 Agent 协同侦搜大模型",
           "数探｜亿级数据智能化过滤与治理平台",
@@ -133,11 +184,49 @@ const zh = {
           "支撑全域智搜 MVP 覆盖 4 个警种场景，并将单案分析耗时从 24 小时压缩至 4 小时。",
         ],
         tags: ["Task-centric AI", "Multi-Agent", "RAG", "任务状态驱动 UI"],
+        media: [
+          {
+            src: "/images/experience/baidu/baidu-01.jpg",
+            alt: "于航在百度实习期间参加线下活动的照片 1",
+            caption: "百度阶段的线下活动片段",
+            width: 1600,
+            height: 1070,
+          },
+          {
+            src: "/images/experience/baidu/baidu-02.jpg",
+            alt: "于航在百度实习期间的工作交流照片 2",
+            caption: "工作日常中的团队交流",
+            width: 1600,
+            height: 1052,
+          },
+          {
+            src: "/images/experience/baidu/baidu-03.jpg",
+            alt: "于航在百度实习期间的活动记录照片 3",
+            caption: "阶段性活动记录",
+            width: 1600,
+            height: 1024,
+          },
+          {
+            src: "/images/experience/baidu/baidu-04.jpg",
+            alt: "于航在百度实习期间的团队现场照片 4",
+            caption: "实习现场与团队氛围",
+            width: 1600,
+            height: 1062,
+          },
+          {
+            src: "/images/experience/baidu/baidu-05.jpg",
+            alt: "于航在百度实习期间的园区现场照片 5",
+            caption: "办公园区外的现场片段",
+            width: 1600,
+            height: 1070,
+          },
+        ],
       },
       {
         period: "2025.05 - 2025.09",
         company: "江苏雅迪科技有限公司",
         role: "AI 产品经理",
+        mediaLabel: "现场补充",
         projects: ["AIDI｜企业级 AI 智能助手平台迭代项目"],
         summary:
           "参与企业级 AI 助手平台迭代，关注多角色协作场景下的产品路径、配置机制与使用体验。",
@@ -147,11 +236,28 @@ const zh = {
           "从企业场景出发沉淀 AI 助手产品化思路，为后续能力扩展留出结构空间。",
         ],
         tags: ["Enterprise AI", "产品迭代", "配置机制", "多角色体验"],
+        media: [
+          {
+            src: "/images/experience/yadea/yadea-01.jpg",
+            alt: "于航在雅迪阶段的团队现场照片 1",
+            caption: "雅迪阶段的团队现场",
+            width: 1600,
+            height: 1061,
+          },
+          {
+            src: "/images/experience/yadea/yadea-02.jpg",
+            alt: "于航在雅迪阶段的协作记录照片 2",
+            caption: "企业场景中的协作记录",
+            width: 1600,
+            height: 1061,
+          },
+        ],
       },
       {
         period: "2025.02 - 2025.05",
         company: "无锡荟聚",
         role: "项目核心成员",
+        mediaLabel: "现场补充",
         projects: ["春风好轻松｜盲健共创市集策划项目"],
         summary:
           "围绕盲健共创主题参与项目策划与落地，从服务体验与活动机制角度组织线下方案。",
@@ -161,14 +267,50 @@ const zh = {
           "协同多方资源推进项目落地，强化从概念到执行的闭环能力。",
         ],
         tags: ["服务体验", "共创策划", "线下落地", "跨团队协同"],
+        media: [
+          {
+            src: "/images/experience/livat/livat-01.jpg",
+            alt: "于航在无锡荟聚项目现场的照片 1",
+            caption: "无锡荟聚项目现场",
+            width: 1600,
+            height: 1099,
+          },
+          {
+            src: "/images/experience/livat/livat-02.jpg",
+            alt: "于航在无锡荟聚共创活动中的照片 2",
+            caption: "共创活动的执行片段",
+            width: 1600,
+            height: 1099,
+          },
+          {
+            src: "/images/experience/livat/livat-03.jpg",
+            alt: "于航在无锡荟聚项目中的活动照片 3",
+            caption: "品牌与无障碍体验结合的现场",
+            width: 1600,
+            height: 1099,
+          },
+          {
+            src: "/images/experience/livat/livat-04.jpg",
+            alt: "于航在无锡荟聚市集活动中的照片 4",
+            caption: "市集活动中的在场记录",
+            width: 1600,
+            height: 1099,
+          },
+          {
+            src: "/images/experience/livat/livat-05.jpg",
+            alt: "于航在无锡荟聚项目的活动协同照片 5",
+            caption: "线下协同与活动氛围",
+            width: 1600,
+            height: 1099,
+          },
+        ],
       },
     ],
   },
   projectHighlights: {
     eyebrow: "Selected Projects",
-    title: "三个项目，分别代表我在任务型 AI、企业级 AI 平台与无障碍体验策划上的实践",
-    description:
-      "它们对应我最核心的三类能力：复杂任务型产品、企业级 AI 协作产品，以及兼顾品牌表达与社会价值的体验设计。",
+    title: "代表性的三类项目实践",
+    description: "覆盖任务型 AI、企业级 AI 平台迭代与无障碍体验策划。",
     quickJumpLabel: "项目定位",
     collapseLabel: "收起完整案例",
     items: [
@@ -319,47 +461,47 @@ const zh = {
             {
               name: "态势分析",
               status: "owned",
-              description: "通过区域统计、地图联动与子辖区警情展示，帮助用户快速理解宏观态势。",
+              description: "用区域统计、地图联动与辖区警情展示，帮助用户快速理解宏观态势。",
             },
             {
               name: "超级搜索 - 历史任务列表",
               status: "owned",
-              description: "管理任务生成、搜索、重命名、删除与历史追溯，支撑连续分析与复用。",
+              description: "管理任务生成、搜索与追溯，支撑连续分析和复用。",
             },
             {
               name: "超级搜索 - 任务空间",
               status: "owned",
-              description: "聚合工具执行状态、中间结果与分析输出，让复杂任务的推进过程更可见。",
+              description: "聚合执行状态与中间结果，让复杂任务推进过程可见。",
             },
             {
               name: "超级搜索 - 文件空间",
               status: "owned",
-              description: "管理复杂任务中的材料与附件，支持分层存储、预览、引用与下载。",
+              description: "管理材料与附件，支持分层存储、预览、引用和下载。",
             },
             {
               name: "超级搜索 - 思考模式 / 规划视图 / 导图空间 / 参考来源",
               status: "collab",
-              description: "帮助用户理解 AI 的任务规划逻辑、参考来源与结构化关系展示方式。",
+              description: "帮助用户理解任务规划逻辑、参考来源与关系结构。",
             },
             {
               name: "因案研判",
               status: "collab",
-              description: "围绕案件展开结构化分析，组织多线索信息与完整的研判过程。",
+              description: "围绕案件组织多线索信息与结构化分析过程。",
             },
             {
               name: "因事研判",
               status: "owned",
-              description: "以单实体或单事件为核心展开自由调证、查询与推理闭环。",
+              description: "以单实体或单事件为核心展开自由调证与推理闭环。",
             },
             {
               name: "案件串并",
               status: "owned",
-              description: "支持多案件之间的线索关联、关系比对与串并分析。",
+              description: "支持跨案件的线索关联、比对与串并分析。",
             },
             {
               name: "系统管理",
               status: "collab",
-              description: "承接前台能力配置、菜单组织与系统级运行设置。",
+              description: "承接前台能力配置、菜单组织与系统级设置。",
             },
           ],
         },
@@ -389,7 +531,7 @@ const zh = {
             {
               name: "工具管理",
               status: "owned",
-              description: "配置技能与工具的接入、启停以及可调用范围，支撑能力扩展。",
+              description: "配置技能与工具的接入、启停与可调用范围，支撑能力扩展。",
             },
           ],
         },
@@ -459,6 +601,7 @@ const zh = {
     },
     okr: {
       label: "OKR",
+      summary: "围绕产品力、多警种能力与任务型体验建设的阶段性收束。",
       items: [
         {
           code: "O1",
@@ -648,8 +791,8 @@ const zh = {
       message: "Message",
       submit: "发送联系信息",
       submitting: "发送中...",
-      success: "留言已发送成功。我会尽快查看；当前版本也可继续接入真实表单服务或邮件通知。",
-      error: "提交失败，请稍后重试或直接通过邮箱联系我。",
+      success: "已为你打开默认邮件客户端并填入草稿；如果没有自动打开，也欢迎直接通过邮箱联系我。",
+      error: "未能打开邮件客户端，请直接通过邮箱联系我。",
       required: "请补充必填信息。",
       emailInvalid: "请输入有效邮箱地址。",
       messageTooShort: "请至少输入 10 个字符，让我更快理解你的需求。",
@@ -719,21 +862,77 @@ const en = {
     title: "Design training, AI product practice, and a strong execution rhythm define my current profile",
     description:
       "I am looking for AI product roles where product structure, user experience, and fast iteration all matter.",
+    introLabel: "Why AI product work fits me",
+    introLead:
+      "I did not arrive at product work through a single PM track. My current perspective was built gradually through design training, real project work, and the habit of pushing ambiguous work forward.",
+    introParagraphs: [
+      "A design background keeps me close to people in context. It also makes me pay attention to information hierarchy, interaction flow, and whether a product is genuinely understandable and usable.",
+      "In AI product work, I care more and more about capability boundaries, workflow decomposition, and organizational adoption. I want to turn model capability into systems a team can understand, plug into, and iterate on.",
+    ],
+    snapshotLabel: "Profile Snapshot",
+    snapshotItems: [
+      {
+        label: "Current stage",
+        value:
+          "Graduate student continuing to build hands-on AI product and experience-shaping work",
+      },
+      {
+        label: "Roles I seek",
+        value:
+          "AI Product Manager / Agent Product roles, especially application and workflow products",
+      },
+      {
+        label: "Collaboration style",
+        value:
+          "I like aligning quickly with design, engineering, and business partners and moving work forward together",
+      },
+    ],
+    focusLabel: "What I am focused on now",
+    focusItems: [
+      "Turning complex AI capability into clear task flow, state flow, and information structure instead of stacking disconnected features.",
+      "Balancing frontstage experience with backstage configuration so a system can be both usable and extensible.",
+      "When the problem is ambiguous, defining boundaries and priorities first, then pushing execution and iteration forward.",
+    ],
+    strengthsLabel: "The three strengths I trust most",
+    mediaLabel: "Field moments",
     blocks: [
       {
         title: "Design foundation",
         description:
-          "Industrial design training made me naturally attentive to experience quality, information expression, and implementation details instead of staying at the concept layer.",
+          "Industrial design training made me more sensitive to experience quality, information expression, and delivery detail.",
       },
       {
         title: "AI product focus",
         description:
-          "I want to build AI applications and agent products that turn model capability into real workflows that are executable, traceable, and scalable.",
+          "I focus on AI applications and agent products that turn model capability into executable, traceable workflows.",
       },
       {
         title: "How I work",
         description:
-          "I tend to decompose the problem first, define the structure and constraints, then move into detailed product decisions with a strong collaboration rhythm.",
+          "I usually define the problem and constraints first, then move into solution detail and execution rhythm.",
+      },
+    ],
+    media: [
+      {
+        src: "/images/about/about-01.jpg",
+        alt: "Portrait of Yuhang Yu at Jiangnan University",
+        caption: "A daily moment from design school",
+        width: 1600,
+        height: 1099,
+      },
+      {
+        src: "/images/about/about-02.jpg",
+        alt: "Yuhang Yu at an on-campus activity",
+        caption: "Participation in an offline campus event",
+        width: 1600,
+        height: 1099,
+      },
+      {
+        src: "/images/about/about-03.jpg",
+        alt: "Yuhang Yu at an in-person activity",
+        caption: "A personal moment from an offline event",
+        width: 1600,
+        height: 1053,
       },
     ],
   },
@@ -769,6 +968,7 @@ const en = {
         period: "09/2025 - 04/2026",
         company: "Baidu, Inc.",
         role: "AI Product Manager",
+        mediaLabel: "Field moments",
         projects: [
           "Research Assistant | Multi-agent investigative intelligence model",
           "DataScope | Intelligent filtering and governance platform for massive-scale data",
@@ -781,11 +981,49 @@ const en = {
           "Supported the MVP launch across four police scenarios and reduced single-case analysis time from 24 hours to 4 hours.",
         ],
         tags: ["Task-centric AI", "Multi-Agent", "RAG", "State-driven UI"],
+        media: [
+          {
+            src: "/images/experience/baidu/baidu-01.jpg",
+            alt: "Yuhang Yu during an offline Baidu activity 1",
+            caption: "Offline activity during the Baidu internship",
+            width: 1600,
+            height: 1070,
+          },
+          {
+            src: "/images/experience/baidu/baidu-02.jpg",
+            alt: "Yuhang Yu in a Baidu work scene 2",
+            caption: "A moment of team interaction",
+            width: 1600,
+            height: 1052,
+          },
+          {
+            src: "/images/experience/baidu/baidu-03.jpg",
+            alt: "Yuhang Yu at a Baidu activity 3",
+            caption: "A record of internship-stage activities",
+            width: 1600,
+            height: 1024,
+          },
+          {
+            src: "/images/experience/baidu/baidu-04.jpg",
+            alt: "Yuhang Yu with teammates at Baidu 4",
+            caption: "Team atmosphere on site",
+            width: 1600,
+            height: 1062,
+          },
+          {
+            src: "/images/experience/baidu/baidu-05.jpg",
+            alt: "Yuhang Yu at Baidu campus 5",
+            caption: "A scene outside the office campus",
+            width: 1600,
+            height: 1070,
+          },
+        ],
       },
       {
         period: "05/2025 - 09/2025",
         company: "Jiangsu Yadea Technology Co., Ltd.",
         role: "AI Product Manager",
+        mediaLabel: "Field moments",
         projects: ["AIDI | Enterprise AI assistant platform iteration"],
         summary:
           "Worked on the iteration of an enterprise AI assistant platform, focusing on role-based workflows, configuration logic, and the overall usage experience.",
@@ -795,11 +1033,28 @@ const en = {
           "Turned enterprise use cases into reusable product thinking for future AI capability expansion.",
         ],
         tags: ["Enterprise AI", "Iteration", "Configuration", "Multi-role UX"],
+        media: [
+          {
+            src: "/images/experience/yadea/yadea-01.jpg",
+            alt: "Yuhang Yu with the Yadea team 1",
+            caption: "A team moment during the Yadea stage",
+            width: 1600,
+            height: 1061,
+          },
+          {
+            src: "/images/experience/yadea/yadea-02.jpg",
+            alt: "Yuhang Yu in a Yadea collaboration setting 2",
+            caption: "Collaboration in an enterprise setting",
+            width: 1600,
+            height: 1061,
+          },
+        ],
       },
       {
         period: "02/2025 - 05/2025",
         company: "Wuxi LIVAT",
         role: "Core Project Member",
+        mediaLabel: "Field moments",
         projects: ["Spring Breeze, Easy Mind | Co-creation market for blind and sighted participants"],
         summary:
           "Contributed to project planning and delivery around an inclusive co-creation market, with a focus on service experience and execution structure.",
@@ -809,14 +1064,51 @@ const en = {
           "Coordinated multiple stakeholders and strengthened my concept-to-delivery capability.",
         ],
         tags: ["Service experience", "Co-creation", "Offline delivery", "Cross-team collaboration"],
+        media: [
+          {
+            src: "/images/experience/livat/livat-01.jpg",
+            alt: "Yuhang Yu at the Wuxi LIVAT project site 1",
+            caption: "On site at the Wuxi LIVAT project",
+            width: 1600,
+            height: 1099,
+          },
+          {
+            src: "/images/experience/livat/livat-02.jpg",
+            alt: "Yuhang Yu at a co-creation activity 2",
+            caption: "Execution during the co-creation event",
+            width: 1600,
+            height: 1099,
+          },
+          {
+            src: "/images/experience/livat/livat-03.jpg",
+            alt: "Yuhang Yu at a LIVAT project activity 3",
+            caption: "Where brand narrative met accessibility",
+            width: 1600,
+            height: 1099,
+          },
+          {
+            src: "/images/experience/livat/livat-04.jpg",
+            alt: "Yuhang Yu at the market activity 4",
+            caption: "A moment from the market event",
+            width: 1600,
+            height: 1099,
+          },
+          {
+            src: "/images/experience/livat/livat-05.jpg",
+            alt: "Yuhang Yu during project coordination at LIVAT 5",
+            caption: "Offline coordination and event atmosphere",
+            width: 1600,
+            height: 1099,
+          },
+        ],
       },
     ],
   },
   projectHighlights: {
     eyebrow: "Selected Projects",
-    title: "Three projects that best represent how I work across AI products, enterprise platforms, and experience design",
+    title: "Selected project work",
     description:
-      "Together they show my range: complex task-centric AI products, enterprise AI collaboration tools, and inclusive experience design with strong brand expression.",
+      "A concise view of my practice across task-centric AI, enterprise AI platform iteration, and inclusive experience design.",
     quickJumpLabel: "Jump to",
     collapseLabel: "Collapse full case",
     items: [
@@ -967,32 +1259,32 @@ const en = {
             {
               name: "Situational analysis",
               status: "owned",
-              description: "Helps users read macro-level conditions through regional metrics, map linkage, and sub-jurisdiction incident views.",
+              description: "Helps users read macro-level conditions through regional metrics, map linkage, and incident views.",
             },
             {
               name: "Super search - history list",
               status: "owned",
-              description: "Manages generation, search, rename, deletion, and traceability of tasks for continued analysis.",
+              description: "Manages task generation, search, and traceability for continued analysis.",
             },
             {
               name: "Super search - task space",
               status: "owned",
-              description: "Aggregates tool execution state, intermediate output, and analytical results into one visible workspace.",
+              description: "Aggregates execution state and intermediate output into one visible workspace.",
             },
             {
               name: "Super search - file space",
               status: "owned",
-              description: "Handles layered material management with preview, reference, and download for complex investigation tasks.",
+              description: "Handles layered material management with preview, reference, and download.",
             },
             {
               name: "Super search - thinking mode / planning view / map space / references",
               status: "collab",
-              description: "Helps users understand AI planning logic, supporting references, and structured relationship display.",
+              description: "Helps users understand planning logic, supporting references, and relationship views.",
             },
             {
               name: "Case-based analysis",
               status: "collab",
-              description: "Supports structured analysis around a case by organizing multiple clue streams and reasoning steps.",
+              description: "Supports structured analysis around a case by organizing multiple clue streams.",
             },
             {
               name: "Clue-based analysis",
@@ -1007,7 +1299,7 @@ const en = {
             {
               name: "System management",
               status: "collab",
-              description: "Supports frontstage capability configuration, menu organization, and system-level operational settings.",
+              description: "Supports frontstage configuration, menu organization, and system-level settings.",
             },
           ],
         },
@@ -1022,7 +1314,7 @@ const en = {
             {
               name: "Application configuration",
               status: "collab",
-              description: "Configures capability packages, entrances, and usage strategies for different business scenarios.",
+              description: "Configures capability packages, entrances, and usage strategies for different scenarios.",
             },
             {
               name: "Permission configuration",
@@ -1107,6 +1399,8 @@ const en = {
     },
     okr: {
       label: "OKRs",
+      summary:
+        "A closing view of the product, multi-scenario capability, and task-experience goals that framed the project.",
       items: [
         {
           code: "O1",
@@ -1300,8 +1594,8 @@ const en = {
       message: "Message",
       submit: "Send message",
       submitting: "Sending...",
-      success: "Thanks — your message has been submitted. This demo endpoint can be connected to a real form or email workflow next.",
-      error: "Something went wrong. Please try again later or email me directly.",
+      success: "Your default mail app has been opened with a drafted message. If it does not open automatically, please email me directly.",
+      error: "I could not open your mail app. Please reach out by email directly.",
       required: "Please fill in the required fields.",
       emailInvalid: "Please enter a valid email address.",
       messageTooShort: "Please provide at least 10 characters so I can understand the request quickly.",
@@ -1320,6 +1614,7 @@ export const siteContent = { zh, en } as const;
 export type SiteCopy = (typeof siteContent)[Locale];
 export type SectionId = (typeof sectionIds)[number];
 export type NavigationItem = SiteCopy["navigation"][number];
+export type MediaItemData = SiteCopy["about"]["media"][number];
 export type ExperienceItemData = SiteCopy["experience"]["items"][number];
 export type ProjectHighlightData = SiteCopy["projectHighlights"]["items"][number];
 export type SkillGroupData = SiteCopy["skills"]["groups"][number];

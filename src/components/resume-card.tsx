@@ -14,7 +14,7 @@ export function ResumeCard({ card }: ResumeCardProps) {
     <a
       href={card.href}
       download={downloadable}
-      className="surface-elevated group rounded-[1.9rem] px-5 py-5 md:px-6"
+      className="ui-card group"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-3">
@@ -24,17 +24,17 @@ export function ResumeCard({ card }: ResumeCardProps) {
               {card.title}
             </h3>
           </div>
-          <p className="text-sm text-[var(--color-text-soft)]">{card.meta}</p>
+          <p className="body-copy-soft">{card.meta}</p>
         </div>
         <ArrowUpRight
           size={18}
           className="text-[var(--color-text-soft)] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-[-0.125rem] group-hover:text-[var(--color-accent)]"
         />
       </div>
-      <p className="mt-4 max-w-[58ch] text-pretty text-sm leading-7 text-[var(--color-text-secondary)]">
+      <p className="body-copy mt-4 max-w-[58ch] text-pretty">
         {card.description}
       </p>
-      <span className="mt-6 inline-flex rounded-full border border-[var(--color-border)] px-4 py-2 font-label text-xs uppercase tracking-[0.18em] text-[var(--color-accent)]">
+      <span className="pill mt-6">
         {card.cta}
       </span>
     </a>

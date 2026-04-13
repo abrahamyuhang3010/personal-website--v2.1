@@ -24,7 +24,7 @@ export function BuiltWithCodexBlock({
           {copy.steps.map((step, index) => (
             <article
               key={step.title}
-              className="surface-elevated rounded-[1.8rem] px-5 py-5 md:px-6"
+              className="ui-card"
             >
               <div className="flex items-center gap-3">
                 <span className="stat-value text-[1.2rem] text-[var(--color-accent)]">
@@ -32,7 +32,7 @@ export function BuiltWithCodexBlock({
                 </span>
                 <h3 className="font-heading-cjk text-lg font-medium">{step.title}</h3>
               </div>
-              <p className="mt-4 text-sm leading-7 text-[var(--color-text-secondary)]">
+              <p className="body-copy mt-4">
                 {step.description}
               </p>
             </article>

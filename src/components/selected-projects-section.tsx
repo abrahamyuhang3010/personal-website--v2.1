@@ -65,8 +65,8 @@ export function SelectedProjectsSection({
   }
 
   return (
-    <section id="selected-projects" className="section-shell">
-      <Reveal className="flex flex-col gap-8">
+    <section id="selected-projects" className="section-shell pt-6 lg:pt-10">
+      <Reveal className="flex flex-col gap-10 lg:gap-12">
         <SectionHeading
           icon={FolderOpen}
           eyebrow={copy.eyebrow}
@@ -84,10 +84,10 @@ export function SelectedProjectsSection({
                 key={item.anchorId}
                 id={item.anchorId}
                 layout={!prefersReducedMotion}
-                className={`section-shell overflow-hidden rounded-[2.2rem] px-5 py-6 md:px-6 md:py-7 ${
+                className={`section-shell overflow-hidden rounded-[var(--radius-2xl)] px-5 py-6 md:px-6 md:py-7 ${
                   isFeatured
                     ? "accent-panel border border-[var(--color-border-strong)]"
-                    : "surface-elevated"
+                    : "ui-card"
                 }`}
               >
                 <div className="grid gap-6 xl:grid-cols-[0.92fr_1.08fr]">
@@ -95,7 +95,7 @@ export function SelectedProjectsSection({
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="pill">{item.label}</span>
-                        <span className="font-label text-xs uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
+                        <span className="meta-label">
                           {item.period}
                         </span>
                       </div>
@@ -103,7 +103,7 @@ export function SelectedProjectsSection({
                         <h3 className="font-heading-cjk text-[length:var(--text-card-title)] font-semibold text-balance">
                           {item.title}
                         </h3>
-                        <p className="max-w-[68ch] text-pretty text-sm leading-7 text-[var(--color-text-secondary)]">
+                        <p className="body-copy max-w-[62ch] text-pretty">
                           {item.description}
                         </p>
                       </div>
@@ -150,7 +150,7 @@ export function SelectedProjectsSection({
                             type="button"
                             onClick={() => setExpandedId(item.anchorId)}
                             aria-expanded={isExpanded}
-                            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-4 py-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text)]"
+                            className="ui-button ui-button-secondary ui-button-compact"
                           >
                             <ChevronDown size={16} />
                             {("ctaLabel" in item && item.ctaLabel) ||
@@ -215,10 +215,10 @@ function FlagshipProjectDetail({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid gap-6 xl:grid-cols-[1.04fr_0.96fr]">
+      <div className="grid gap-7 xl:grid-cols-[1.04fr_0.96fr]">
         <div className="space-y-4">
           <span className="eyebrow">{copy.overview.label}</span>
-          <p className="max-w-[24ch] font-heading-cjk text-[length:var(--text-hero)] font-medium leading-[1.45] text-balance">
+          <p className="max-w-[38ch] text-pretty font-heading-cjk text-[clamp(1.08rem,1.35vw,1.28rem)] font-medium leading-[1.85] text-[var(--color-text-secondary)]">
             {copy.overview.oneLiner}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -258,7 +258,7 @@ function FlagshipProjectDetail({
         <button
           type="button"
           onClick={onCollapse}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-4 py-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text)]"
+          className="ui-button ui-button-secondary ui-button-compact"
         >
           <ChevronUp size={16} />
           {collapseLabel}
@@ -278,12 +278,12 @@ function InfoBlock({
   value: string;
 }) {
   return (
-    <div className="rounded-[1.4rem] bg-[var(--color-surface)] px-4 py-4">
-      <div className="inline-flex items-center gap-2 font-label text-xs uppercase tracking-[0.18em] text-[var(--color-accent)]">
+    <div className="ui-panel-muted">
+      <div className="meta-label meta-label-accent">
         <Icon size={14} />
         {title}
       </div>
-      <p className="mt-3 text-sm leading-7 text-[var(--color-text-secondary)]">
+      <p className="body-copy mt-3">
         {value}
       </p>
     </div>
@@ -298,14 +298,14 @@ function ListBlock({
   items: readonly string[];
 }) {
   return (
-    <div className="rounded-[1.5rem] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-4">
-      <div className="inline-flex items-center gap-2 font-label text-xs uppercase tracking-[0.18em] text-[var(--color-accent)]">
+    <div className="ui-panel">
+      <div className="meta-label meta-label-accent">
         <Sparkles size={14} />
         {title}
       </div>
       <div className="mt-3 grid gap-3">
         {items.map((item) => (
-          <p key={item} className="text-sm leading-7 text-[var(--color-text-secondary)]">
+          <p key={item} className="body-copy">
             {item}
           </p>
         ))}
@@ -324,12 +324,12 @@ function DetailFact({
   value: string;
 }) {
   return (
-    <div className="surface-elevated rounded-[1.8rem] px-5 py-5 md:px-6">
-      <div className="inline-flex items-center gap-2 font-label text-xs uppercase tracking-[0.18em] text-[var(--color-accent)]">
+    <div className="ui-card">
+      <div className="meta-label meta-label-accent">
         <Icon size={14} />
         {title}
       </div>
-      <p className="mt-3 text-sm leading-7 text-[var(--color-text-secondary)]">
+      <p className="body-copy mt-3">
         {value}
       </p>
     </div>

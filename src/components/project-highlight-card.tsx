@@ -24,7 +24,7 @@ export function ProjectHighlightCard({
 
   return (
     <article
-      className={`surface-elevated rounded-[2rem] px-5 py-6 md:px-6 ${
+      className={`ui-card ${
         isFeatured ? "md:col-span-2" : ""
       }`}
     >
@@ -33,7 +33,7 @@ export function ProjectHighlightCard({
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="pill">{item.label}</span>
-              <span className="font-label text-xs uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
+              <span className="meta-label">
                 {item.period}
               </span>
             </div>
@@ -41,28 +41,28 @@ export function ProjectHighlightCard({
               <h3 className="font-heading-cjk text-[length:var(--text-card-title)] font-semibold text-balance">
                 {item.title}
               </h3>
-              <p className="text-pretty text-sm leading-7 text-[var(--color-text-secondary)]">
+              <p className="body-copy text-pretty">
                 {item.description}
               </p>
             </div>
           </div>
 
           <div className="grid gap-3">
-            <div className="rounded-[1.4rem] bg-[var(--color-surface)] px-4 py-4">
-              <div className="inline-flex items-center gap-2 font-label text-xs uppercase tracking-[0.18em] text-[var(--color-accent)]">
+            <div className="ui-panel-muted">
+              <div className="meta-label meta-label-accent">
                 <Building2 size={14} />
                 {labels.background}
               </div>
-              <p className="mt-3 text-sm leading-7 text-[var(--color-text-secondary)]">
+              <p className="body-copy mt-3">
                 {item.background}
               </p>
             </div>
-            <div className="rounded-[1.4rem] bg-[var(--color-surface)] px-4 py-4">
-              <div className="inline-flex items-center gap-2 font-label text-xs uppercase tracking-[0.18em] text-[var(--color-accent)]">
+            <div className="ui-panel-muted">
+              <div className="meta-label meta-label-accent">
                 <BriefcaseBusiness size={14} />
                 {labels.role}
               </div>
-              <p className="mt-3 text-sm leading-7 text-[var(--color-text-secondary)]">
+              <p className="body-copy mt-3">
                 {item.role}
               </p>
             </div>
@@ -88,7 +88,7 @@ export function ProjectHighlightCard({
               <button
                 type="button"
                 onClick={() => onNavigate(ctaHref.replace("#", ""))}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--color-border)] px-4 py-2 text-sm text-[var(--color-text-secondary)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)]"
+                className="ui-button ui-button-secondary ui-button-compact"
               >
                 <ArrowUpRight size={16} />
                 {ctaLabel}
@@ -109,14 +109,14 @@ function ListBlock({
   items: readonly string[];
 }) {
   return (
-    <div className="rounded-[1.5rem] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-4">
-      <div className="inline-flex items-center gap-2 font-label text-xs uppercase tracking-[0.18em] text-[var(--color-accent)]">
+    <div className="ui-panel">
+      <div className="meta-label meta-label-accent">
         <Sparkles size={14} />
         {title}
       </div>
       <div className="mt-3 grid gap-3">
         {items.map((item) => (
-          <p key={item} className="text-sm leading-7 text-[var(--color-text-secondary)]">
+          <p key={item} className="body-copy">
             {item}
           </p>
         ))}

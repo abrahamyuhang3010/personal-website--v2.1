@@ -15,17 +15,12 @@ export function LanguageToggle({
 }: LanguageToggleProps) {
   return (
     <div
-      className={`inline-flex rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] ${
-        compact ? "p-0.5" : "p-1"
-      }`}
+      className="segmented-control"
+      data-compact={compact}
       role="group"
       aria-label="Language switcher"
     >
-      <span
-        className={`inline-flex items-center text-[var(--color-text-soft)] ${
-          compact ? "px-2.5" : "px-3"
-        }`}
-      >
+      <span className="segmented-icon">
         <Languages size={compact ? 14 : 16} />
       </span>
       {[
@@ -38,13 +33,9 @@ export function LanguageToggle({
             key={value}
             type="button"
             onClick={() => onChange(value)}
-            className={`inline-flex items-center rounded-full ${
-              compact ? "min-h-9 px-2.5 py-1.5 text-xs" : "min-h-11 px-3 py-2 text-sm"
-            } ${
-              active
-                ? "bg-[var(--color-accent)] text-[#11251b]"
-                : "text-[var(--color-text-secondary)] hover:text-[var(--color-text)]"
-            }`}
+            className="segmented-button"
+            data-active={active}
+            data-compact={compact}
             aria-pressed={active}
           >
             {label}

@@ -18,7 +18,7 @@ export function FlagshipProjectSection({
   return (
     <section
       id="flagship-project"
-      className="section-shell rounded-[2.5rem] border border-[var(--color-border)] accent-panel grid-noise px-5 py-8 md:px-7 md:py-10"
+      className="section-shell rounded-[var(--radius-2xl)] border border-[var(--color-border)] accent-panel grid-noise px-5 py-8 md:px-7 md:py-10"
     >
       <div className="relative z-10 flex flex-col gap-8">
         <SectionHeading
@@ -42,7 +42,7 @@ export function FlagshipProjectSection({
             </div>
           </div>
 
-          <div className="surface-elevated rounded-[2rem] px-5 py-6 md:px-6">
+          <div className="ui-card">
             <div className="grid gap-5">
               {[
                 { title: "主要用户", value: copy.overview.users },
@@ -50,10 +50,10 @@ export function FlagshipProjectSection({
                 { title: "产品价值", value: copy.overview.value },
               ].map((item) => (
                 <div key={item.title} className="grid gap-2">
-                  <p className="font-label text-xs uppercase tracking-[0.18em] text-[var(--color-accent)]">
+                  <p className="meta-label meta-label-accent">
                     {item.title}
                   </p>
-                  <p className="text-sm leading-7 text-[var(--color-text-secondary)]">
+                  <p className="body-copy">
                     {item.value}
                   </p>
                 </div>
@@ -67,7 +67,7 @@ export function FlagshipProjectSection({
         <ResultsBlock copy={copy.results} />
         <OKRBlock copy={copy.okr} />
 
-        <div className="surface rounded-[2rem] px-5 py-6 md:px-6">
+        <div className="ui-card-quiet">
           <div className="flex items-center gap-3">
             <FileStack size={18} className="text-[var(--color-accent)]" />
             <h3 className="font-heading-cjk text-xl font-semibold">

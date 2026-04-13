@@ -43,7 +43,7 @@ export function MobileNav({
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)]"
+          className="ui-button ui-button-secondary ui-icon-button"
           aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
         >
@@ -77,14 +77,14 @@ export function MobileNav({
               <a
                 href="/files/yuhang-resume.pdf"
                 download
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-accent)] px-4 py-2 font-label text-sm font-medium text-[#10251b]"
+                className="ui-button ui-button-primary ui-button-compact"
               >
                 <Download size={16} />
                 {copy.resume.cards[0].cta}
               </a>
               <a
                 href={`mailto:${copy.meta.email}`}
-                className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] px-4 py-2 text-sm text-[var(--color-text-secondary)]"
+                className="ui-button ui-button-secondary ui-button-compact"
               >
                 {copy.meta.email}
               </a>
@@ -109,7 +109,7 @@ function MobileLink({
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-2xl px-4 py-3 text-left text-sm ${
+      className={`rounded-[var(--radius-lg)] px-4 py-3 text-left text-[length:var(--text-small)] ${
         active
           ? "bg-[var(--color-accent-panel)] text-[var(--color-text)]"
           : "bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)]"

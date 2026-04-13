@@ -8,9 +8,10 @@ type ProductMapBlockProps = {
 
 const statusCardStyles: Record<Ownership, string> = {
   owned:
-    "border-[var(--color-border-strong)] bg-[var(--color-accent-panel)]",
-  deep: "border-[var(--color-border)] bg-[var(--color-surface)]",
-  collab: "border-[var(--color-border)] bg-[var(--color-surface-elevated)]",
+    "border-[var(--color-border-strong)] bg-[var(--color-accent-panel)] shadow-[0_18px_44px_-34px_color-mix(in_oklab,var(--color-accent)_22%,transparent)]",
+  deep: "border-[color-mix(in_oklab,var(--color-border)_92%,transparent)] bg-[var(--color-surface)]",
+  collab:
+    "border-[color-mix(in_oklab,var(--color-border)_82%,transparent)] bg-[color-mix(in_oklab,var(--color-surface-elevated)_92%,transparent)]",
 };
 
 const statusPillStyles: Record<Ownership, string> = {
@@ -22,13 +23,31 @@ const statusPillStyles: Record<Ownership, string> = {
     "border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-text-soft)]",
 };
 
+const statusDotStyles: Record<Ownership, string> = {
+  owned: "bg-[var(--color-accent)]",
+  deep: "bg-[color-mix(in_oklab,var(--color-accent)_54%,var(--color-surface-elevated))]",
+  collab: "bg-[color-mix(in_oklab,var(--color-text-soft)_68%,var(--color-surface-elevated))]",
+};
+
+const statusTitleStyles: Record<Ownership, string> = {
+  owned: "text-[var(--color-text)]",
+  deep: "text-[var(--color-text)]",
+  collab: "text-[var(--color-text-secondary)]",
+};
+
+const statusDescriptionStyles: Record<Ownership, string> = {
+  owned: "text-[var(--color-text-secondary)]",
+  deep: "text-[var(--color-text-secondary)]",
+  collab: "text-[var(--color-text-soft)]",
+};
+
 export function ProductMapBlock({ copy }: ProductMapBlockProps) {
   const statusLabels = Object.fromEntries(
     copy.legend.map((item) => [item.status, item.label])
   ) as Record<Ownership, string>;
 
   return (
-    <div className="surface rounded-[2rem] px-5 py-6 md:px-6">
+    <div className="ui-card-quiet">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Layers3 size={18} className="text-[var(--color-accent)]" />
@@ -47,28 +66,39 @@ export function ProductMapBlock({ copy }: ProductMapBlockProps) {
         {copy.groups.map((group) => (
           <section
             key={group.title}
-            className="rounded-[1.7rem] bg-[var(--color-surface-elevated)] px-4 py-4"
+            className="ui-panel-muted"
           >
             <h4 className="font-heading-cjk text-lg font-medium">{group.title}</h4>
-            <div className="mt-4 grid gap-3">
+            <div className="mt-4 grid gap-2.5">
               {group.items.map((item) => (
                 <article
                   key={item.name}
-                  className={`rounded-[1.4rem] border px-4 py-4 ${statusCardStyles[item.status]}`}
+                  className={`rounded-[var(--radius-lg)] border px-4 py-4 ${statusCardStyles[item.status]}`}
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <h5 className="font-heading-cjk text-base font-medium text-[var(--color-text)]">
-                      {item.name}
-                    </h5>
+                  <div className="flex items-start gap-3">
                     <span
-                      className={`rounded-full border px-2.5 py-1 font-label text-[11px] uppercase tracking-[0.14em] ${statusPillStyles[item.status]}`}
-                    >
-                      {statusLabels[item.status]}
-                    </span>
+                      className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${statusDotStyles[item.status]}`}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <h5
+                          className={`font-heading-cjk text-base font-medium ${statusTitleStyles[item.status]}`}
+                        >
+                          {item.name}
+                        </h5>
+                        <span
+                          className={`rounded-full border px-2.5 py-1 font-label text-[length:var(--text-label)] uppercase tracking-[0.14em] ${statusPillStyles[item.status]}`}
+                        >
+                          {statusLabels[item.status]}
+                        </span>
+                      </div>
+                      <p
+                        className={`mt-2 max-w-[34ch] text-[length:var(--text-small)] leading-[1.65] ${statusDescriptionStyles[item.status]}`}
+                      >
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
-                  <p className="mt-3 text-sm leading-7 text-[var(--color-text-secondary)]">
-                    {item.description}
-                  </p>
                 </article>
               ))}
             </div>
